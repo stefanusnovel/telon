@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TEALON - Sampai Jadi Debu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="background-audio" loop>
+        <source src="../music/debu.mp3" type="audio/mpeg">
+    </audio>
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">TEALON</div>
+            <button class="hamburger" id="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="contact.html">Memori</a></li>
+              <li><a href="about.html">Anggota</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1 class="fade-slide anim-scroll">Sampai Jadi Debu</h1>
+            <blockquote class="quote fade-slide anim-scroll" style="animation-delay:0.2s">
+                "Tak ada yang lebih tabah dari hujan bulan Juni, dirahasiakannya rindu kepada pohon berbunga itu."<br>
+                <span>- Sapardi Djoko Damono</span>
+            </blockquote>
+            <p class="fade-slide anim-scroll" style="animation-delay:0.4s">
+                Terima kasih atas kenangan, tawa, dan perjalanan yang tak terlupakan.<br>
+                Persahabatan kita akan abadi, meski waktu memisahkan.
+            </p>
+            <a href="https://youtu.be/svZGkk1qSoE?si=ScaNUR1oSVFkuaAc" class="cta-btn" target="_blank">
+                Dengarkan & Dokumenter
+            </a>
+        </div>
+    </header>
+    <main>
+        <section class="memories-section">
+            <h2>Memori Terindah</h2>
+            <div class="memories-grid" data-auto="true" data-interval="3500">
+                <!--inti ny foto-->
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/1.jpg" alt="Memori 1">
+                        </div>
+                    </div>
+                </div>
+                <!--foto tengah-->
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/2.jpg" alt="Memori 2">
+                        </div>
+                    </div>
+                </div>
+                <!--foto kanan-->
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/3.jpg" alt="Memori 3">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/4.jpg" alt="Memori 4">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/5.jpg" alt="Memori 5">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/6.jpg" alt="Memori 6">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/7.jpg" alt="Memori 7">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/8.jpg" alt="Memori 8">
+                        </div>
+                    </div>
+                </div>
+                <div class="memory-card flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                        </div>
+                        <div class="flip-card-back">
+                            <img class="memory-img" src="../best/9.jpg" alt="Memori 9">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <span>TEALON FOREVER &copy; 2025</span>
+        </div>
+    </footer>
+    <script>
+      const audio = document.getElementById('background-audio');
+      const savedTime = localStorage.getItem('audioTime');
+      window.addEventListener('click', () => { audio.play().catch(()=>{}); });
+      window.addEventListener('load', () => { if (savedTime) audio.currentTime = parseFloat(savedTime); });
+      audio.addEventListener('timeupdate', () => { localStorage.setItem('audioTime', audio.currentTime); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) audio.pause(); else audio.play().catch(()=>{});
+      });
+    </script>
+
+    <!-- unified animation controller -->
+    <script src="../assets/js/main.js" defer></script>
+    <!-- Add to head section of your HTML files -->
+    <script src="../assets/js/animations.js" defer></script>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.querySelector('.navbar ul');
+
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    // Tutup menu saat link diklik
+    document.querySelectorAll('.navbar a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+  }
+});
+</script>
+  </body>
+</html>
